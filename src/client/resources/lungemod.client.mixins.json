@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "fr.nems.lungemod.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftAttackInvoker",
+    "MultiPlayerGameModeInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
