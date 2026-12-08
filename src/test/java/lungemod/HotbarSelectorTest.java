@@ -1,4 +1,4 @@
-package fr.nems.lungemod.client.logic;
+package lungemod;
 
 import org.junit.jupiter.api.Test;
 

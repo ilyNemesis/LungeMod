@@ -1,4 +1,4 @@
-package fr.nems.lungemod.client.logic;
+package lungemod;
 
 public final class HotbarSelector {
     private static final int HOTBAR_SIZE = 9;

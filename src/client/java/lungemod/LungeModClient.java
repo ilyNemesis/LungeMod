@@ -1,10 +1,8 @@
-package fr.nems.lungemod.client;
+package lungemod;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import fr.nems.lungemod.client.logic.HotbarSelector;
-import fr.nems.lungemod.client.logic.LungeRequestBuffer;
-import fr.nems.lungemod.client.mixin.MinecraftAttackInvoker;
-import fr.nems.lungemod.client.mixin.MultiPlayerGameModeInvoker;
+import lungemod.mixin.MinecraftAttackInvoker;
+import lungemod.mixin.MultiPlayerGameModeInvoker;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;

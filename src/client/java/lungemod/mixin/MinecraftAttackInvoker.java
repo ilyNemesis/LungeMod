@@ -1,4 +1,4 @@
-package fr.nems.lungemod.client.mixin;
+package lungemod.mixin;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

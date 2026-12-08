@@ -4,12 +4,11 @@
   "version": "${version}",
   "name": "LungeMod",
   "description": "Client-side one-key Lunge spear selector and attack helper.",
-  "authors": ["Nems"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "fr.nems.lungemod.client.LungeModClient"
+      "lungemod.LungeModClient"
     ]
   },
   "mixins": [

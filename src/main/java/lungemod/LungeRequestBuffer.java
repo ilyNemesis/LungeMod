@@ -1,4 +1,4 @@
-package fr.nems.lungemod.client.logic;
+package lungemod;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
