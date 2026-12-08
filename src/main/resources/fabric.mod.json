@@ -3,7 +3,7 @@
   "id": "lungemod",
   "version": "${version}",
   "name": "LungeMod",
-  "description": "Client-side one-key Lunge attribute swap helper.",
+  "description": "Client-side one-key Lunge spear selector and attack helper.",
   "authors": ["Nems"],
   "license": "MIT",
   "environment": "client",

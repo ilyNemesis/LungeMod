@@ -6,10 +6,7 @@ public final class HotbarSelector {
     private HotbarSelector() {
     }
 
-    public static int selectSpear(int carrierSlot, int[] lungeLevels) {
-        if (carrierSlot < 0 || carrierSlot >= HOTBAR_SIZE) {
-            throw new IllegalArgumentException("carrierSlot must be a hotbar slot");
-        }
+    public static int selectSpear(int[] lungeLevels) {
         if (lungeLevels.length != HOTBAR_SIZE) {
             throw new IllegalArgumentException("lungeLevels must contain exactly nine entries");
         }
@@ -17,7 +14,7 @@ public final class HotbarSelector {
         int selectedSlot = -1;
         int highestLevel = 0;
         for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
-            if (slot != carrierSlot && lungeLevels[slot] > highestLevel) {
+            if (lungeLevels[slot] > highestLevel) {
                 highestLevel = lungeLevels[slot];
                 selectedSlot = slot;
             }

@@ -53,7 +53,7 @@ public final class LungeModClient implements ClientModInitializer {
 
         boolean cooldownReady = client.player.getAttackStrengthScale(0.0F) >= 1.0F;
         if (REQUEST_BUFFER.tick(cooldownReady)) {
-            performAttributeSwap(client);
+            performLunge(client);
         }
     }
 
@@ -65,26 +65,20 @@ public final class LungeModClient implements ClientModInitializer {
                 && !client.player.isUsingItem();
     }
 
-    private static void performAttributeSwap(Minecraft client) {
+    private static void performLunge(Minecraft client) {
         Inventory inventory = client.player.getInventory();
-        int carrierSlot = inventory.getSelectedSlot();
-        int spearSlot = findLungeSpear(client, inventory, carrierSlot);
+        int spearSlot = findLungeSpear(client, inventory);
         if (spearSlot < 0) {
             return;
         }
 
         MultiPlayerGameModeInvoker slotSync = (MultiPlayerGameModeInvoker) client.gameMode;
-        try {
-            inventory.setSelectedSlot(spearSlot);
-            slotSync.lungemod$syncSelectedSlot();
-            ((MinecraftAttackInvoker) client).lungemod$startAttack();
-        } finally {
-            inventory.setSelectedSlot(carrierSlot);
-            slotSync.lungemod$syncSelectedSlot();
-        }
+        inventory.setSelectedSlot(spearSlot);
+        slotSync.lungemod$syncSelectedSlot();
+        ((MinecraftAttackInvoker) client).lungemod$startAttack();
     }
 
-    private static int findLungeSpear(Minecraft client, Inventory inventory, int carrierSlot) {
+    private static int findLungeSpear(Minecraft client, Inventory inventory) {
         Holder<Enchantment> lunge = client.level.registryAccess()
                 .lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.LUNGE);
@@ -97,6 +91,6 @@ public final class LungeModClient implements ClientModInitializer {
             }
         }
 
-        return HotbarSelector.selectSpear(carrierSlot, lungeLevels);
+        return HotbarSelector.selectSpear(lungeLevels);
     }
 }
